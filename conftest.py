@@ -5,6 +5,7 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from urls import URLs
 from locators.base_page_locators import BasePageLocators
+from data import TEST_USER
 
 
 @pytest.fixture(params=["chrome", "firefox"], scope="function")
@@ -44,4 +45,4 @@ def pytest_runtest_makereport(item, call):
 
 @pytest.fixture
 def login_credentials():
-    return {"email": "rejim@yandex.ru", "password": "Rejim123"}
+    return TEST_USER

@@ -3,6 +3,7 @@ from selenium.webdriver.support import expected_conditions as EC
 
 from pages.base_page import BasePage
 from locators.login_page_locators import LoginLocators
+from locators.base_page_locators import BasePageLocators
 
 
 class LoginPage(BasePage):
@@ -28,3 +29,5 @@ class LoginPage(BasePage):
         self.fill_email(email)
         self.fill_password(password)
         self.click_element(LoginLocators.LOGIN_BUTTON)
+
+        self.wait.until(EC.visibility_of_element_located(BasePageLocators.MAIN_TITLE))
